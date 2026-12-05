@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Me — Dhanushka Lakruwan</title>
+  <meta name="description" content="Get in touch with Dhanushka Lakruwan, Full Stack Web Developer. Call or WhatsApp 072 432 0542 to start your next web project." />
+
+  <script>
+    if (localStorage.getItem('dl-theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="contact" class="antialiased selection:bg-sky-500/25 selection:text-sky-900 dark:selection:text-cyan-200">
+
+  <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+  <div class="cyber-grid-bg" aria-hidden="true"></div>
+  <div class="aurora-orb w-96 h-96 bg-sky-300/40 dark:bg-cyan-500/15 top-16 -left-20" aria-hidden="true"></div>
+  <div class="aurora-orb w-96 h-96 bg-violet-300/40 dark:bg-violet-600/20 bottom-12 right-0" style="animation-delay: -6s;" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header id="main-nav" class="fixed top-0 inset-x-0 z-40 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 via-indigo-500 to-violet-600 p-[1.5px] shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-[10px] bg-white dark:bg-slate-950 flex items-center justify-center font-display font-bold text-sm tracking-wider text-sky-600 dark:text-cyan-300">DL</div>
+          </div>
+          <div>
+            <span class="font-display font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white block leading-none">
+              Dhanushka<span class="text-sky-600 dark:text-cyan-400">.</span>
+            </span>
+            <span class="text-[11px] font-mono-code text-slate-500 dark:text-slate-400 tracking-wider uppercase">Full Stack Dev</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+          <a href="index.html" class="nav-link text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Home</a>
+          <a href="skills.html" class="nav-link text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Skills</a>
+          <a href="projects.html" class="nav-link text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Projects</a>
+          <a href="contact.html" class="nav-link active text-slate-900 dark:text-white font-semibold">Contact Me</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <button type="button" data-theme-toggle class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl glass-panel text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-sky-400/50 transition-all" title="Switch Light / Dark Mode">
+            <svg class="icon-sun hidden w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg class="icon-moon w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            <span class="theme-label hidden sm:inline">Dark</span>
+          </button>
+
+          <a href="tel:+94724320542" class="hidden lg:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl glass-panel text-xs font-mono-code text-sky-700 dark:text-cyan-300 hover:border-sky-400/50 transition-all">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            072 432 0542
+          </a>
+          <a href="https://wa.me/94724320542" target="_blank" rel="noopener noreferrer" data-magnetic class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl btn-cyber text-sm font-semibold text-white">
+            <span>WhatsApp Now</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl glass-panel text-slate-700 dark:text-slate-200 hover:text-sky-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl">
+      <div class="px-4 py-5 space-y-2">
+        <a href="index.html" class="block px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium">Home</a>
+        <a href="skills.html" class="block px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium">Skills</a>
+        <a href="projects.html" class="block px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium">Projects</a>
+        <a href="contact.html" class="block px-4 py-3 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-700 dark:text-cyan-300 font-semibold">Contact Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 pt-28 pb-24">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+
+      <!-- Header -->
+      <div class="max-w-3xl space-y-4 mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-emerald-400/30 text-xs font-mono-code text-emerald-700 dark:text-emerald-300 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+          <span>// OPEN FOR NEW PROJECTS</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-bold text-slate-900 dark:text-white leading-tight">
+          Let's Build Your <span class="text-gradient-cyber">Next Big Idea</span>
+        </h1>
+        <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+          Whether you need a complete full stack SaaS platform, a modern company website, or technical consulting — reach out directly and get a response within a few hours.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Column: Profile Card + Direct Channels -->
+        <div class="lg:col-span-5 space-y-6 scene-3d">
+
+          <!-- 3D Developer Identity Card with Cutout Image -->
+          <div class="tilt-card glass-panel rounded-3xl p-6 border border-sky-400/25 relative overflow-hidden">
+            <div class="flex items-center gap-5">
+              <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-sky-500/15 via-indigo-500/15 to-violet-600/20 border border-sky-400/30 overflow-hidden shrink-0 flex items-end justify-center pt-2">
+                <img src="assets/profile.png" alt="Dhanushka Lakruwan" class="w-full h-full object-contain drop-shadow-xl" />
+              </div>
+              <div class="space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-mono-code border border-emerald-400/30 font-semibold">Available Now</span>
+                <h2 class="text-xl font-display font-bold text-slate-900 dark:text-white">Dhanushka Lakruwan</h2>
+                <p class="text-sm text-sky-600 dark:text-cyan-300 font-semibold">Full Stack Web Developer</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile / WhatsApp Direct Card -->
+          <div class="tilt-card glass-panel rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-400/30 flex items-center justify-center text-sky-600 dark:text-cyan-300">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider">Mobile &amp; WhatsApp</div>
+                  <div class="text-lg font-mono-code font-bold text-slate-900 dark:text-white">072 432 0542</div>
+                </div>
+              </div>
+              <button type="button" data-copy="072 432 0542" data-copy-label="mobile number" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-sky-400 text-xs text-sky-700 dark:text-cyan-300 font-semibold transition-colors">
+                Copy
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <a href="tel:+94724320542" class="text-center py-2.5 rounded-xl bg-sky-500/15 border border-sky-400/35 hover:bg-sky-500/25 text-xs font-semibold text-sky-700 dark:text-cyan-200 transition-colors">
+                Call Directly
+              </a>
+              <a href="https://wa.me/94724320542" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 hover:bg-emerald-500/25 text-xs font-semibold text-emerald-700 dark:text-emerald-200 transition-colors">
+                Chat on WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- Email & Location Cards -->
+          <div class="tilt-card glass-panel rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-violet-500/10 border border-violet-400/30 flex items-center justify-center text-violet-600 dark:text-violet-300">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider">Email Address (Dummy)</div>
+                  <a href="mailto:hello@dhanushkalakruwan.dev" class="text-sm font-mono-code font-semibold text-slate-900 dark:text-white hover:text-violet-600 dark:hover:text-violet-300">hello@dhanushkalakruwan.dev</a>
+                </div>
+              </div>
+              <button type="button" data-copy="hello@dhanushkalakruwan.dev" data-copy-label="email" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-violet-400 text-xs text-violet-700 dark:text-violet-300 font-semibold transition-colors">
+                Copy
+              </button>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 flex items-center justify-center text-emerald-600 dark:text-emerald-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider">Base Location</div>
+                <div class="text-sm font-semibold text-slate-900 dark:text-white">Colombo, Sri Lanka • Remote Worldwide</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Mon – Sat • 9:00 AM – 7:00 PM IST</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Interactive Glass Contact Form -->
+        <div class="lg:col-span-7">
+          <form id="contact-form" class="glass-panel rounded-3xl p-6 sm:p-9 border border-sky-400/25 space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+              <div>
+                <h2 class="text-2xl font-display font-bold text-slate-900 dark:text-white">Send a Project Brief</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Fill out your requirements or launch directly into WhatsApp.</p>
+              </div>
+              <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/25 text-[11px] font-mono-code text-sky-700 dark:text-cyan-300 font-semibold">Avg Reply: &lt; 2 hrs</span>
+            </div>
+
+            <!-- Service Selector Pills -->
+            <div class="space-y-2.5">
+              <label class="text-xs font-mono-code uppercase tracking-wider text-slate-700 dark:text-slate-300 block font-semibold">What are we building?</label>
+              <input type="hidden" id="selected-service" value="Full Stack Web App" />
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-service-pill="Full Stack Web App" class="px-3.5 py-2 rounded-xl border border-sky-500 bg-sky-500/15 text-sky-700 dark:border-cyan-400 dark:text-cyan-300 text-xs font-semibold transition-all">Full Stack Web App</button>
+                <button type="button" data-service-pill="SaaS / Dashboard" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white/70 text-slate-700 dark:border-slate-700/60 dark:bg-slate-900/50 dark:text-slate-300 hover:border-sky-400 text-xs font-semibold transition-all">SaaS / Dashboard</button>
+                <button type="button" data-service-pill="E-Commerce Platform" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white/70 text-slate-700 dark:border-slate-700/60 dark:bg-slate-900/50 dark:text-slate-300 hover:border-sky-400 text-xs font-semibold transition-all">E-Commerce Platform</button>
+                <button type="button" data-service-pill="3D Interactive Website" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white/70 text-slate-700 dark:border-slate-700/60 dark:bg-slate-900/50 dark:text-slate-300 hover:border-sky-400 text-xs font-semibold transition-all">3D Interactive Website</button>
+                <button type="button" data-service-pill="API & Cloud Consulting" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white/70 text-slate-700 dark:border-slate-700/60 dark:bg-slate-900/50 dark:text-slate-300 hover:border-sky-400 text-xs font-semibold transition-all">API &amp; Cloud Consulting</button>
+              </div>
+            </div>
+
+            <!-- Budget Selector Pills -->
+            <div class="space-y-2.5">
+              <label class="text-xs font-mono-code uppercase tracking-wider text-slate-700 dark:text-slate-300 block font-semibold">Estimated Budget Range (Dummy Tiers)</label>
+              <input type="hidden" id="selected-budget" value="$1,000 – $3,000" />
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-budget-pill="< $1,000" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white/70 text-slate-700 dark:border-slate-700/60 dark:bg-slate-900/50 dark:text-slate-300 text-xs font-semibold transition-all">&lt; $1,000</button>
+                <button type="button" data-budget-pill="$1,000 – $3,000" class="px-3.5 py-2 rounded-xl border border-violet-500 bg-violet-500/15 text-violet-700 dark:border-violet-400 dark:text-violet-200 text-xs font-semibold transition-all">$1,000 – $3,000</button>
+                <button type="button" data-budget-pill="$3,000 – $7,500" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white/70 text-slate-700 dark:border-slate-700/60 dark:bg-slate-900/50 dark:text-slate-300 text-xs font-semibold transition-all">$3,000 – $7,500</button>
+                <button type="button" data-budget-pill="$7,500+" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white/70 text-slate-700 dark:border-slate-700/60 dark:bg-slate-900/50 dark:text-slate-300 text-xs font-semibold transition-all">$7,500+</button>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label for="contact-name" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Your Name *</label>
+                <input id="contact-name" type="text" required placeholder="e.g. Nimal Perera" class="w-full px-4 py-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700/70 focus:border-sky-500 focus:outline-none text-sm text-slate-900 dark:text-white placeholder:text-slate-400" />
+              </div>
+              <div class="space-y-1.5">
+                <label for="contact-email" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Email Address *</label>
+                <input id="contact-email" type="email" required placeholder="you@company.com" class="w-full px-4 py-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700/70 focus:border-sky-500 focus:outline-none text-sm text-slate-900 dark:text-white placeholder:text-slate-400" />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="contact-phone" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Phone / WhatsApp (Optional)</label>
+              <input id="contact-phone" type="tel" placeholder="+94 7X XXX XXXX" class="w-full px-4 py-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700/70 focus:border-sky-500 focus:outline-none text-sm text-slate-900 dark:text-white placeholder:text-slate-400" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="contact-message" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Project Details &amp; Goals *</label>
+              <textarea id="contact-message" rows="4" required placeholder="Tell me about your product vision, timeline, or features you need..." class="w-full px-4 py-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700/70 focus:border-sky-500 focus:outline-none text-sm text-slate-900 dark:text-white placeholder:text-slate-400 resize-none"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button id="contact-submit-btn" type="submit" data-magnetic class="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl btn-cyber text-white font-semibold text-sm">
+                <span>Send Inquiry</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              </button>
+              <button id="send-whatsapp-btn" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl glass-panel border border-emerald-500/35 hover:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold text-sm transition-colors">
+                <span>Send via WhatsApp</span>
+              </button>
+            </div>
+
+            <!-- Form Submission Success Banner -->
+            <div id="form-success" class="hidden rounded-2xl bg-emerald-500/15 border border-emerald-500/35 p-4 text-sm text-emerald-900 dark:text-emerald-200">
+              <strong class="font-display block text-emerald-950 dark:text-white mb-0.5">Message Dispatched!</strong>
+              Thank you for reaching out. For urgent inquiries, feel free to call or WhatsApp <strong>072 432 0542</strong> directly.
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- FAQ ACCORDION -->
+      <div class="mt-20 max-w-4xl mx-auto space-y-6">
+        <div class="text-center space-y-2 reveal">
+          <span class="text-xs font-mono-code uppercase tracking-widest text-sky-600 dark:text-cyan-400 font-semibold">Quick Answers</span>
+          <h2 class="text-3xl font-display font-bold text-slate-900 dark:text-white">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="space-y-3">
+          <div class="glass-panel rounded-2xl overflow-hidden">
+            <button type="button" data-faq-btn class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+              <span class="font-display font-semibold text-slate-900 dark:text-white text-sm sm:text-base">How quickly can we kick off a new project?</span>
+              <span data-faq-icon class="text-sky-600 dark:text-cyan-400 text-xl font-bold transition-transform duration-300">+</span>
+            </button>
+            <div class="hidden px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Once we align on scope and deliverables via a quick call on 072 432 0542 or WhatsApp, architecture and UI prototyping typically begin within 48 hours.
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl overflow-hidden">
+            <button type="button" data-faq-btn class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+              <span class="font-display font-semibold text-slate-900 dark:text-white text-sm sm:text-base">Do you handle both frontend UI/UX and backend deployment?</span>
+              <span data-faq-icon class="text-sky-600 dark:text-cyan-400 text-xl font-bold transition-transform duration-300">+</span>
+            </button>
+            <div class="hidden px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Yes — as a Full Stack Web Developer, I handle end-to-end delivery: Figma/UI design, React/Next.js/3D frontends, Node.js/Laravel APIs, database modeling, and Docker/AWS cloud deployment.
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl overflow-hidden">
+            <button type="button" data-faq-btn class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+              <span class="font-display font-semibold text-slate-900 dark:text-white text-sm sm:text-base">Do you provide post-launch support and maintenance?</span>
+              <span data-faq-icon class="text-sky-600 dark:text-cyan-400 text-xl font-bold transition-transform duration-300">+</span>
+            </button>
+            <div class="hidden px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Every project includes a complimentary post-launch stabilization window plus optional monthly retainers for feature scaling, security patches, and cloud monitoring.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-slate-950/75 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <p>© 2026 <strong class="text-slate-900 dark:text-white">Dhanushka Lakruwan</strong> — Full Stack Web Developer</p>
+      <div class="flex items-center gap-6">
+        <a href="tel:+94724320542" class="font-mono-code text-sky-600 dark:text-cyan-300 hover:underline font-semibold">072 432 0542</a>
+        <a href="index.html" class="hover:text-slate-900 dark:hover:text-white">Home →</a>
+        <a href="projects.html" class="hover:text-slate-900 dark:hover:text-white">Projects →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/bg3d.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/pages.js" defer></script>
+</body>
+</html>

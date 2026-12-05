@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects &amp; Case Studies — Dhanushka Lakruwan</title>
+  <meta name="description" content="Explore full stack web applications, SaaS platforms, e-commerce ecosystems, and 3D interactive experiences crafted by Dhanushka Lakruwan." />
+
+  <script>
+    if (localStorage.getItem('dl-theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="projects" class="antialiased selection:bg-sky-500/25 selection:text-sky-900 dark:selection:text-cyan-200">
+
+  <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+  <div class="cyber-grid-bg" aria-hidden="true"></div>
+  <div class="aurora-orb w-96 h-96 bg-sky-300/40 dark:bg-cyan-500/15 top-10 left-1/4" aria-hidden="true"></div>
+  <div class="aurora-orb w-96 h-96 bg-violet-300/40 dark:bg-violet-600/20 bottom-10 right-10" style="animation-delay: -7s;" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header id="main-nav" class="fixed top-0 inset-x-0 z-40 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 via-indigo-500 to-violet-600 p-[1.5px] shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-[10px] bg-white dark:bg-slate-950 flex items-center justify-center font-display font-bold text-sm tracking-wider text-sky-600 dark:text-cyan-300">DL</div>
+          </div>
+          <div>
+            <span class="font-display font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white block leading-none">
+              Dhanushka<span class="text-sky-600 dark:text-cyan-400">.</span>
+            </span>
+            <span class="text-[11px] font-mono-code text-slate-500 dark:text-slate-400 tracking-wider uppercase">Full Stack Dev</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+          <a href="index.html" class="nav-link text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Home</a>
+          <a href="skills.html" class="nav-link text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Skills</a>
+          <a href="projects.html" class="nav-link active text-slate-900 dark:text-white font-semibold">Projects</a>
+          <a href="contact.html" class="nav-link text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Contact Me</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <button type="button" data-theme-toggle class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl glass-panel text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-sky-400/50 transition-all" title="Switch Light / Dark Mode">
+            <svg class="icon-sun hidden w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg class="icon-moon w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            <span class="theme-label hidden sm:inline">Dark</span>
+          </button>
+
+          <a href="tel:+94724320542" class="hidden lg:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl glass-panel text-xs font-mono-code text-sky-700 dark:text-cyan-300 hover:border-sky-400/50 transition-all">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            072 432 0542
+          </a>
+          <a href="contact.html" data-magnetic class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl btn-cyber text-sm font-semibold text-white">
+            <span>Hire Me</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl glass-panel text-slate-700 dark:text-slate-200 hover:text-sky-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl">
+      <div class="px-4 py-5 space-y-2">
+        <a href="index.html" class="block px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium">Home</a>
+        <a href="skills.html" class="block px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium">Skills</a>
+        <a href="projects.html" class="block px-4 py-3 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-700 dark:text-cyan-300 font-semibold">Projects</a>
+        <a href="contact.html" class="block px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium">Contact Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 pt-28 pb-24">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+
+      <!-- Page Title -->
+      <div class="max-w-3xl space-y-4 mb-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-violet-400/30 text-xs font-mono-code text-violet-700 dark:text-violet-300 font-semibold">
+          <span>// PORTFOLIO SHOWCASE</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-bold text-slate-900 dark:text-white leading-tight">
+          Featured <span class="text-gradient-cyber">Projects &amp; Builds</span>
+        </h1>
+        <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+          Interactive full stack applications engineered with modern architecture, sub-second responsiveness, and elevated 3D-inspired UI/UX. Click any project to inspect its architectural case study.
+        </p>
+      </div>
+
+      <!-- Filter + Search Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-12">
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" data-project-filter="all" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-violet-600 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-sky-500/25 border border-transparent transition-all">
+            All Projects
+          </button>
+          <button type="button" data-project-filter="saas" class="px-4 py-2.5 rounded-xl glass-panel text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-slate-700/60 hover:border-sky-400 text-xs sm:text-sm font-semibold transition-all">
+            SaaS &amp; AI
+          </button>
+          <button type="button" data-project-filter="ecommerce" class="px-4 py-2.5 rounded-xl glass-panel text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-slate-700/60 hover:border-sky-400 text-xs sm:text-sm font-semibold transition-all">
+            E-Commerce
+          </button>
+          <button type="button" data-project-filter="fullstack" class="px-4 py-2.5 rounded-xl glass-panel text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-slate-700/60 hover:border-sky-400 text-xs sm:text-sm font-semibold transition-all">
+            FinTech &amp; Health
+          </button>
+          <button type="button" data-project-filter="creative" class="px-4 py-2.5 rounded-xl glass-panel text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-slate-700/60 hover:border-sky-400 text-xs sm:text-sm font-semibold transition-all">
+            3D &amp; WebGL
+          </button>
+        </div>
+
+        <div class="relative w-full lg:w-72">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="project-search" type="text" placeholder="Search React, Node, 3D..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/85 dark:bg-slate-900/80 border border-slate-300/80 dark:border-slate-700/70 focus:border-sky-500 focus:outline-none text-sm text-slate-900 dark:text-white placeholder:text-slate-400" />
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7 scene-3d">
+
+        <!-- Project 1 -->
+        <article data-project-cat="saas fullstack" data-project-keywords="novapulse ai saas analytics nextjs nodejs postgresql redis telemetry" class="reveal tilt-card glass-panel rounded-3xl overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div class="h-48 bg-gradient-to-br from-sky-100 via-cyan-50 to-indigo-100 dark:from-slate-950 dark:via-cyan-950/70 dark:to-indigo-950 p-5 relative overflow-hidden">
+              <div class="flex items-center justify-between mb-4 relative z-10">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-white/85 dark:bg-cyan-500/15 text-sky-700 dark:text-cyan-300 border border-sky-300/60 dark:border-cyan-400/30 font-semibold">SaaS / AI</span>
+                <span class="text-xs font-mono-code text-slate-600 dark:text-slate-400">2026</span>
+              </div>
+              <div class="rounded-xl bg-white/95 dark:bg-slate-950/85 border border-slate-200 dark:border-white/10 p-3.5 shadow-xl relative z-10 group-hover:-translate-y-1 transition-transform">
+                <div class="flex justify-between text-[11px] text-slate-500 dark:text-slate-400 mb-2">
+                  <span>Realtime Pipeline</span><span class="text-emerald-600 dark:text-emerald-400 font-semibold">99.98% SLA</span>
+                </div>
+                <div class="flex items-end gap-1.5 h-14">
+                  <div class="flex-1 bg-sky-400/40 rounded-t h-6"></div>
+                  <div class="flex-1 bg-sky-500/60 rounded-t h-9"></div>
+                  <div class="flex-1 bg-sky-500/80 rounded-t h-12"></div>
+                  <div class="flex-1 bg-violet-500/75 rounded-t h-10"></div>
+                  <div class="flex-1 bg-sky-600 dark:bg-cyan-400 rounded-t h-14"></div>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 space-y-3">
+              <h2 class="text-xl font-display font-bold text-slate-900 dark:text-white">NovaPulse AI Analytics</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Multi-tenant real-time telemetry &amp; AI anomaly detection dashboard handling 2.4M+ daily events.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2 py-0.5 rounded bg-sky-50 dark:bg-slate-900 text-[11px] text-sky-700 dark:text-cyan-300 border border-sky-200 dark:border-slate-700/60">Next.js 15</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-[11px] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Node.js</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-[11px] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Redis</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-slate-200/80 dark:border-slate-800/60">
+            <button type="button" data-open-project="novapulse" class="text-sm font-semibold text-sky-600 dark:text-cyan-300 hover:underline inline-flex items-center gap-1.5">
+              <span>Inspect Case Study</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+            <span class="text-xs font-mono-code text-slate-500">38ms latency</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article data-project-cat="ecommerce fullstack" data-project-keywords="ceyloncart ecommerce marketplace react express mongodb payhere stripe" class="reveal tilt-card glass-panel rounded-3xl overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div class="h-48 bg-gradient-to-br from-violet-100 via-fuchsia-50 to-indigo-100 dark:from-slate-950 dark:via-violet-950/70 dark:to-fuchsia-950/50 p-5 relative overflow-hidden">
+              <div class="flex items-center justify-between mb-4 relative z-10">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-white/85 dark:bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-300/60 dark:border-violet-400/30 font-semibold">E-Commerce</span>
+                <span class="text-xs font-mono-code text-slate-600 dark:text-slate-400">2026</span>
+              </div>
+              <div class="rounded-xl bg-white/95 dark:bg-slate-950/85 border border-slate-200 dark:border-white/10 p-3.5 shadow-xl relative z-10 group-hover:-translate-y-1 transition-transform space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-slate-900 dark:text-white">Multi-Vendor Storefront</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold">99 Lighthouse</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="p-2 rounded-lg bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/20 text-[11px] text-violet-700 dark:text-violet-200 font-medium">PayHere Ready</div>
+                  <div class="p-2 rounded-lg bg-sky-50 dark:bg-cyan-500/15 border border-sky-200 dark:border-cyan-400/20 text-[11px] text-sky-700 dark:text-cyan-200 font-medium">1.2s Checkout</div>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 space-y-3">
+              <h2 class="text-xl font-display font-bold text-slate-900 dark:text-white">CeylonCart Pro</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Headless multi-vendor commerce platform with atomic flash-sale locks, PayHere/Stripe &amp; courier tracking.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2 py-0.5 rounded bg-violet-50 dark:bg-slate-900 text-[11px] text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-slate-700/60">React</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-[11px] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Express</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-[11px] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">MongoDB</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-slate-200/80 dark:border-slate-800/60">
+            <button type="button" data-open-project="ceyloncart" class="text-sm font-semibold text-violet-600 dark:text-violet-300 hover:underline inline-flex items-center gap-1.5">
+              <span>Inspect Case Study</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+            <span class="text-xs font-mono-code text-slate-500">$180K+ GMV</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article data-project-cat="creative" data-project-keywords="spatialverse 3d webgl threejs gsap typescript architecture configurator" class="reveal tilt-card glass-panel rounded-3xl overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div class="h-48 bg-gradient-to-br from-emerald-100 via-teal-50 to-sky-100 dark:from-slate-950 dark:via-emerald-950/60 dark:to-cyan-950 p-5 relative overflow-hidden">
+              <div class="flex items-center justify-between mb-4 relative z-10">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-white/85 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-400/30 font-semibold">3D &amp; WebGL</span>
+                <span class="text-xs font-mono-code text-slate-600 dark:text-slate-400">2026</span>
+              </div>
+              <div class="rounded-xl bg-white/95 dark:bg-slate-950/85 border border-slate-200 dark:border-white/10 p-4 shadow-xl relative z-10 flex items-center justify-between group-hover:-translate-y-1 transition-transform">
+                <div class="space-y-1">
+                  <div class="text-xs font-bold text-slate-900 dark:text-white">3D Villa Configurator</div>
+                  <div class="text-[11px] text-emerald-600 dark:text-emerald-300 font-semibold">60 FPS • GLSL Shaders</div>
+                </div>
+                <div class="w-14 h-14 rounded-xl border border-emerald-400/40 bg-emerald-500/10 flex items-center justify-center">
+                  <div class="w-7 h-7 border-2 border-sky-500 dark:border-cyan-400 rotate-45 animate-spin" style="animation-duration: 7s;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 space-y-3">
+              <h2 class="text-xl font-display font-bold text-slate-900 dark:text-white">SpatialVerse 3D Studio</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Interactive browser-based 3D architectural showroom allowing live material swaps &amp; virtual walkthroughs.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-slate-900 text-[11px] text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-slate-700/60">Three.js</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-[11px] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">WebGL</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-[11px] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">GSAP</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-slate-200/80 dark:border-slate-800/60">
+            <button type="button" data-open-project="spatialverse" class="text-sm font-semibold text-emerald-600 dark:text-emerald-300 hover:underline inline-flex items-center gap-1.5">
+              <span>Inspect Case Study</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+            <span class="text-xs font-mono-code text-slate-500">+64% Leads</span>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article data-project-cat="fullstack" data-project-keywords="finvault fintech banking ledger vue nestjs postgresql prisma docker" class="reveal tilt-card glass-panel rounded-3xl overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div class="h-48 bg-gradient-to-br from-indigo-100 via-blue-50 to-sky-100 dark:from-slate-950 dark:via-indigo-950/70 dark:to-blue-950 p-5 relative overflow-hidden">
+              <div class="flex items-center justify-between mb-4 relative z-10">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-white/85 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-300/60 dark:border-indigo-400/30 font-semibold">FinTech</span>
+                <span class="text-xs font-mono-code text-slate-600 dark:text-slate-400">2025</span>
+              </div>
+              <div class="rounded-xl bg-white/95 dark:bg-slate-950/85 border border-slate-200 dark:border-white/10 p-3.5 shadow-xl relative z-10 group-hover:-translate-y-1 transition-transform space-y-2">
+                <div class="flex justify-between items-center">
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400">Treasury Balance</span>
+                  <span class="text-xs font-mono-code text-emerald-600 dark:text-emerald-400 font-semibold">+18.4%</span>
+                </div>
+                <div class="text-lg font-display font-bold text-slate-900 dark:text-white">LKR 14,820,500.00</div>
+                <div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full w-4/5 bg-gradient-to-r from-indigo-500 to-sky-500"></div>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 space-y-3">
+              <h2 class="text-xl font-display font-bold text-slate-900 dark:text-white">FinVault Ledger OS</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Double-entry SME treasury &amp; cashflow forecasting suite with serializable ACID transaction protection.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2 py-0.5 rounded bg-indigo-50 dark:bg-slate-900 text-[11px] text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-slate-700/60">NestJS</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-[11px] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Vue 3</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-[11px] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">PostgreSQL</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-slate-200/80 dark:border-slate-800/60">
+            <button type="button" data-open-project="finvault" class="text-sm font-semibold text-indigo-600 dark:text-indigo-300 hover:underline inline-flex items-center gap-1.5">
+              <span>Inspect Case Study</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+            <span class="text-xs font-mono-code text-slate-500">1.8K tx/s</span>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article data-project-cat="saas" data-project-keywords="cloudsentinel devops kubernetes monitor react typescript timescaledb docker nginx" class="reveal tilt-card glass-panel rounded-3xl overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div class="h-48 bg-gradient-to-br from-sky-100 via-slate-100 to-cyan-100 dark:from-slate-950 dark:via-sky-950/60 dark:to-slate-900 p-5 relative overflow-hidden">
+              <div class="flex items-center justify-between mb-4 relative z-10">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-white/85 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-300/60 dark:border-sky-400/30 font-semibold">SaaS / DevOps</span>
+                <span class="text-xs font-mono-code text-slate-600 dark:text-slate-400">2025</span>
+              </div>
+              <div class="rounded-xl bg-slate-900 border border-slate-700 p-3.5 shadow-xl relative z-10 group-hover:-translate-y-1 transition-transform font-mono-code text-[11px] space-y-1.5">
+                <div class="text-emerald-400">● cluster-prod-ap-south: HEALTHY</div>
+                <div class="text-cyan-300">● 1,240 pods active | P95: 22ms</div>
+                <div class="text-slate-400">● SSL certs valid (89d remaining)</div>
+              </div>
+            </div>
+            <div class="p-6 space-y-3">
+              <h2 class="text-xl font-display font-bold text-slate-900 dark:text-white">CloudSentinel Monitor</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Unified Kubernetes &amp; API observability cockpit with sub-2s webhook alerts and automated incident timelines.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2 py-0.5 rounded bg-sky-50 dark:bg-slate-900 text-[11px] text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-slate-700/60">TypeScript</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-[11px] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">TimescaleDB</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-[11px] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Docker</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-slate-200/80 dark:border-slate-800/60">
+            <button type="button" data-open-project="cloudsentinel" class="text-sm font-semibold text-sky-600 dark:text-sky-300 hover:underline inline-flex items-center gap-1.5">
+              <span>Inspect Case Study</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+            <span class="text-xs font-mono-code text-slate-500">-52% MTTR</span>
+          </div>
+        </article>
+
+        <!-- Project 6 -->
+        <article data-project-cat="fullstack" data-project-keywords="mediconnect healthcare telehealth webrtc socketio nextjs postgresql aws" class="reveal tilt-card glass-panel rounded-3xl overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div class="h-48 bg-gradient-to-br from-rose-100 via-pink-50 to-violet-100 dark:from-slate-950 dark:via-rose-950/40 dark:to-violet-950/60 p-5 relative overflow-hidden">
+              <div class="flex items-center justify-between mb-4 relative z-10">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-white/85 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-300/60 dark:border-rose-400/30 font-semibold">Telehealth</span>
+                <span class="text-xs font-mono-code text-slate-600 dark:text-slate-400">2025</span>
+              </div>
+              <div class="rounded-xl bg-white/95 dark:bg-slate-950/85 border border-slate-200 dark:border-white/10 p-3.5 shadow-xl relative z-10 group-hover:-translate-y-1 transition-transform space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-slate-900 dark:text-white">Live Video Consult</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                </div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">WebRTC Encrypted • 35K+ Bookings</div>
+              </div>
+            </div>
+            <div class="p-6 space-y-3">
+              <h2 class="text-xl font-display font-bold text-slate-900 dark:text-white">MediConnect Telehealth</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                End-to-end e-channeling, live queue sync, and encrypted WebRTC video consultation platform for clinics.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2 py-0.5 rounded bg-rose-50 dark:bg-slate-900 text-[11px] text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-slate-700/60">Next.js</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-[11px] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">WebRTC</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-[11px] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Socket.io</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-slate-200/80 dark:border-slate-800/60">
+            <button type="button" data-open-project="mediconnect" class="text-sm font-semibold text-rose-600 dark:text-rose-300 hover:underline inline-flex items-center gap-1.5">
+              <span>Inspect Case Study</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+            <span class="text-xs font-mono-code text-slate-500">4.9/5 Rating</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="projects-empty" class="hidden text-center py-16 glass-panel rounded-3xl mt-6">
+        <p class="text-lg font-display font-semibold text-slate-900 dark:text-white">No matching projects found</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try clearing your search keyword or switching category tabs.</p>
+      </div>
+
+      <!-- CTA Strip -->
+      <div class="mt-20 glass-panel rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-sky-400/25">
+        <div>
+          <h3 class="text-2xl font-display font-bold text-slate-900 dark:text-white">Have a custom web project in mind?</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Let's architect and ship it together. Call <strong class="text-sky-600 dark:text-cyan-300">072 432 0542</strong> or send your brief.</p>
+        </div>
+        <a href="contact.html" data-magnetic class="px-7 py-3.5 rounded-2xl btn-cyber text-white font-semibold text-sm shrink-0">
+          Discuss Your Project →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- CASE STUDY MODAL -->
+  <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/50 dark:bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content glass-panel bg-white/95 dark:bg-slate-900/95 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border border-sky-400/30 shadow-2xl space-y-6">
+      <div class="flex items-start justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2 text-xs font-mono-code">
+            <span id="modal-category" class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-cyan-300 border border-sky-400/30 font-semibold">Category</span>
+            <span id="modal-year" class="text-slate-500 dark:text-slate-400">2026</span>
+          </div>
+          <h2 id="modal-title" class="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">Project Title</h2>
+          <p id="modal-role" class="text-xs font-mono-code text-violet-600 dark:text-violet-300 font-semibold">Lead Full Stack Developer</p>
+        </div>
+        <button type="button" data-modal-close aria-label="Close Modal" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <p id="modal-summary" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+      <div id="modal-metrics" class="grid grid-cols-3 gap-3"></div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-900/65 border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+          <h4 class="text-xs font-mono-code uppercase text-rose-600 dark:text-rose-300 font-semibold">Engineering Challenge</h4>
+          <p id="modal-challenge" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-900/65 border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+          <h4 class="text-xs font-mono-code uppercase text-emerald-600 dark:text-emerald-300 font-semibold">Solution &amp; Architecture</h4>
+          <p id="modal-solution" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="text-xs font-mono-code uppercase text-slate-500 dark:text-slate-400">Technology Stack</h4>
+        <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <a href="contact.html" class="px-5 py-2.5 rounded-xl btn-cyber text-sm font-semibold text-white">
+          Build Something Similar
+        </a>
+        <button type="button" data-modal-close class="px-5 py-2.5 rounded-xl glass-panel border border-slate-300 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          Close Preview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-slate-950/75 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <p>© 2026 <strong class="text-slate-900 dark:text-white">Dhanushka Lakruwan</strong> — Full Stack Web Developer</p>
+      <div class="flex items-center gap-6">
+        <a href="tel:+94724320542" class="font-mono-code text-sky-600 dark:text-cyan-300 hover:underline font-semibold">072 432 0542</a>
+        <a href="skills.html" class="hover:text-slate-900 dark:hover:text-white">Skills →</a>
+        <a href="contact.html" class="hover:text-slate-900 dark:hover:text-white">Contact Me →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/bg3d.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/pages.js" defer></script>
+</body>
+</html>
